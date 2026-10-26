@@ -1,6 +1,6 @@
 # Frontend Web Development & React Quick Reference Notes
 
-A high-yield, easy-to-understand reference guide focused on JavaScript, React fundamentals, Hooks, Routing, Performance Optimization, and API Integration [30, 67, 133, 185].
+A high-yield, easy-to-understand reference guide focused on JavaScript, React fundamentals, Hooks, Routing, Performance Optimization, and API Integration.
 
 ---
 
@@ -10,26 +10,26 @@ A high-yield, easy-to-understand reference guide focused on JavaScript, React fu
 * **Strict Equality**: Always use `===` (checks value + type) instead of `==` (coerces types).
 * **Arithmetic Operators**: Includes `+`, `-`, `*`, `/`, `%` (modulus), `**` (exponentiation), `++` (increment), and `--` (decrement).
 * **DOM Manipulation**: Use `document.getElementById('id')` to select elements and attach events like `onclick`, `onchange`, or `onsubmit`.
-* **Form Events**: Prevent default page reloads on form submit using `e.preventDefault()` [42].
-* **Async Fetching**: Use `async/await` with `fetch(url)` and `await response.json()` to handle asynchronous requests safely [2, 3].
+* **Form Events**: Prevent default page reloads on form submit using `e.preventDefault()`.
+* **Async Fetching**: Use `async/await` with `fetch(url)` and `await response.json()` to handle asynchronous requests safely.
 * **Browser Inspection**: Press **F12** or right-click and choose **Inspect** to debug via the Console.
 
 ---
 
 ## 2. React Fundamentals & JSX Rules
 
-* **Tooling & Setup**: Vite is preferred over Create React App (CRA) due to fast server startup, instant Hot Module Replacement (HMR), and optimized bundle sizes [133].
+* **Tooling & Setup**: Vite is preferred over Create React App (CRA) due to fast server startup, instant Hot Module Replacement (HMR), and optimized bundle sizes.
   ```bash
   npm create vite@latest my-app -- --template react
   ```
 * **JSX Syntax Rules**:
-  * **Single Parent / Fragment**: JSX must return a single parent container or React Fragment (`<>...</>`) [11].
-  * **Attribute Formatting**: Use `className` instead of `class`, and camelCase for attributes (`onClick`, `onChange`) [13].
+  * **Single Parent / Fragment**: JSX must return a single parent container or React Fragment (`<>...</>`).
+  * **Attribute Formatting**: Use `className` instead of `class`, and camelCase for attributes (`onClick`, `onChange`).
   * **Self-Closing Tags**: Empty elements must self-close (e.g., `<img />`, `<br />`).
-  * **Dynamic Expressions**: Embed JS expressions inside single curly braces `{expression}` [11, 16].
+  * **Dynamic Expressions**: Embed JS expressions inside single curly braces `{expression}`.
 
 ### Component & Props Example
-Props pass read-only data from parent to child (unidirectional flow) [21, 24]. Destructuring props in function parameters keeps code concise [28].
+Props pass read-only data from parent to child (unidirectional flow). Destructuring props in function parameters keeps code concise.
 
 ```jsx
 // Child Component receiving destructured props
@@ -54,8 +54,8 @@ function App() {
 ## 3. React State & Event Handling
 
 ### `useState` Hook
-* State represents internal mutable data that triggers UI re-renders when updated [30, 32].
-* **Immutability Rule**: Always update object/array state immutably using the spread operator (`...prev`) [36, 37].
+* State represents internal mutable data that triggers UI re-renders when updated.
+* **Immutability Rule**: Always update object/array state immutably using the spread operator (`...prev`).
 
 ```jsx
 import { useState } from 'react';
@@ -73,8 +73,8 @@ function Counter() {
 ```
 
 ### Dynamic Lists & Conditional Rendering
-* **List Keys**: Always pass a unique `key={item.id}` when mapping arrays with `.map()` so React can track DOM updates efficiently [12, 52].
-* **Conditional Operators**: Use ternary operators (`condition ? <A /> : <B />`) or logical AND (`condition && <Element />`) [48, 49].
+* **List Keys**: Always pass a unique `key={item.id}` when mapping arrays with `.map()` so React can track DOM updates efficiently.
+* **Conditional Operators**: Use ternary operators (`condition ? <A /> : <B />`) or logical AND (`condition && <Element />`).
 
 ```jsx
 function ProductList({ products, isLoggedIn }) {
@@ -98,15 +98,15 @@ function ProductList({ products, isLoggedIn }) {
 
 ## 4. Component Lifecycle & Side Effects (`useEffect`)
 
-The `useEffect` hook manages operations outside UI rendering (API calls, timers, DOM updates, event listeners) [67].
+The `useEffect` hook manages operations outside UI rendering (API calls, timers, DOM updates, event listeners).
 
-### Dependency Array Behavior [71]:
+### Dependency Array Behavior:
 * `useEffect(() => {})`: Runs on **every render**.
-* `useEffect(() => {}, [])`: Runs **once on mount** (similar to `componentDidMount`) [73].
+* `useEffect(() => {}, [])`: Runs **once on mount** (similar to `componentDidMount`).
 * `useEffect(() => {}, [dep])`: Runs when `dep` changes.
 
-### Correct Async Pattern & Cleanup [79, 100]:
-Never mark `useEffect` itself `async` [98]. Define an inner `async` function or handle cleanup functions to prevent memory leaks [75, 100].
+### Correct Async Pattern & Cleanup:
+Never mark `useEffect` itself `async`. Define an inner `async` function or handle cleanup functions to prevent memory leaks.
 
 ```jsx
 import { useState, useEffect } from 'react';
@@ -144,11 +144,11 @@ function DataFetcher() {
 
 ## 5. Advanced State Management (`useReducer`)
 
-`useReducer` is preferred over `useState` for complex state objects, multi-field forms, or state logic with interdependent updates [111, 115, 122].
+`useReducer` is preferred over `useState` for complex state objects, multi-field forms, or state logic with interdependent updates.
 
 ### Core Mechanism:
-* **Reducer**: A pure function `reducer(state, action)` that returns the new state [114].
-* **Dispatch**: Triggers action objects `{ type: 'ACTION_NAME', payload }` [114].
+* **Reducer**: A pure function `reducer(state, action)` that returns the new state.
+* **Dispatch**: Triggers action objects `{ type: 'ACTION_NAME', payload }`.
 
 ```jsx
 import { useReducer } from 'react';
@@ -186,13 +186,13 @@ function CounterWithReducer() {
 
 ## 6. React Performance Optimization
 
-Prevent unnecessary component re-renders and expensive recalculations using React's optimization APIs [164, 168, 176].
+Prevent unnecessary component re-renders and expensive recalculations using React's optimization APIs.
 
 | Tool | Primary Purpose | Best Used For |
 | :--- | :--- | :--- |
-| **`React.memo`** | Memoizes a component | Prevents re-renders if props have not changed [164, 165]. |
-| **`useCallback`** | Memoizes a function instance | Keeps callback function references stable across renders [168, 176]. |
-| **`useMemo`** | Memoizes a computed value | Prevents re-running expensive calculations on every render [175, 176]. |
+| **`React.memo`** | Memoizes a component | Prevents re-renders if props have not changed. |
+| **`useCallback`** | Memoizes a function instance | Keeps callback function references stable across renders. |
+| **`useMemo`** | Memoizes a computed value | Prevents re-running expensive calculations on every render. |
 
 ```jsx
 import { useState, memo, useCallback, useMemo } from 'react';
@@ -233,14 +233,14 @@ function Parent() {
 
 ## 7. React Router & Navigation (`react-router-dom`)
 
-Enables Single Page Application (SPA) navigation without full page reloads [133, 162].
+Enables Single Page Application (SPA) navigation without full page reloads.
 
-### Core Setup & Layout Placeholders [134, 138, 154]:
+### Core Setup & Layout Placeholders:
 * **`BrowserRouter`**: Enables client-side URL tracking.
 * **`Routes` & `Route`**: Maps URL paths to React components.
-* **`NavLink`**: Applies an `.active` CSS class automatically when active [135, 136].
-* **`useParams()`**: Extracts dynamic route parameters (e.g., `/user/:id`) [140, 143].
-* **`<Outlet />`**: Serves as a placeholder for child route components in nested routing [154].
+* **`NavLink`**: Applies an `.active` CSS class automatically when active.
+* **`useParams()`**: Extracts dynamic route parameters (e.g., `/user/:id`).
+* **`<Outlet />`**: Serves as a placeholder for child route components in nested routing.
 
 ```jsx
 import { BrowserRouter, Routes, Route, NavLink, useParams, Outlet } from 'react-router-dom';
@@ -276,8 +276,8 @@ function App() {
 
 ## 8. Full-Stack API Integration & Deployment
 
-### Axios vs. Native `fetch()` [185]
-* **Axios**: Automatically parses JSON response data (`res.data`) and throws HTTP errors for 4xx/5xx status codes automatically [185].
+### Axios vs. Native `fetch()`
+* **Axios**: Automatically parses JSON response data (`res.data`) and throws HTTP errors for 4xx/5xx status codes automatically.
 * **`fetch()`**: Requires manual `.json()` parsing and explicit status checks (`if (!res.ok)`).
 
 ```jsx
